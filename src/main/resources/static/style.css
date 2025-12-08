@@ -1,0 +1,168 @@
+/* --- Allgemeines Layout --- */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4; /* Hellgrauer Hintergrund */
+    margin: 0;
+    padding: 20px;
+    color: #333;
+}
+
+/* Der rote Header oben */
+header {
+    background-color: #ff5a5f;
+    color: white;
+    padding: 15px;
+    text-align: center;
+    border-radius: 5px;
+    margin-bottom: 20px;
+}
+
+h1, h2, h3 { 
+    margin-top: 0; 
+}
+
+/* Box für den Inhalt */
+.container {
+    max-width: 1000px;
+    margin: 0 auto; /* Zentrieren */
+    background-color: white;
+    padding: 20px;
+    border-radius: 8px;
+}
+
+/* Startseite: Wohnungs-Liste */
+.apartment-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); /* Automatische Spalten */
+    gap: 20px;
+}
+
+/* Die einzelne Karte */
+.card {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.2s; /* Kleiner Effekt beim Drüberfahren */
+}
+
+.card:hover {
+    transform: scale(1.02);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.card-content {
+    padding: 15px;
+}
+
+.price-tag {
+    font-weight: bold;
+    color: #ff5a5f;
+    float: right;
+}
+
+/* --- Buchungs-Seite --- */
+.booking-view {
+    display: none; /* Erstmal ausgeblendet */
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+/* Klasse zum Ausblenden von Bereichen */
+.hidden {
+    display: none !important;
+}
+
+.left-col { flex: 1; min-width: 300px; }
+.right-col { flex: 1; min-width: 300px; background: #f9f9f9; padding: 20px; border-radius: 8px; border: 1px solid #eee; }
+
+/* Formular Styles */
+label {
+    display: block;
+    margin-top: 10px;
+    font-weight: bold;
+    font-size: 0.9em;
+}
+
+input, select {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+/* Der rote Reservieren Button */
+button.primary-btn {
+    background-color: #ff5a5f;
+    color: white;
+    border: none;
+    padding: 12px;
+    width: 100%;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 4px;
+    margin-top: 20px;
+}
+
+button.primary-btn:hover {
+    background-color: #e04b50;
+}
+
+.back-btn {
+    background: none;
+    border: none;
+    color: #666;
+    cursor: pointer;
+    text-decoration: underline;
+    margin-bottom: 10px;
+}
+
+/* --- Admin Tabelle --- */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th, td {
+    text-align: left;
+    padding: 12px;
+    border-bottom: 1px solid #ddd;
+}
+
+th {
+    background-color: #f8f8f8;
+    color: #555;
+}
+
+/* Lösch-Button in Rot */
+.btn-delete {
+    background-color: #ff4d4d;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+/* Bezahlen Link Button */
+.pay-btn {
+    display: block;
+    text-align: center;
+    background-color: #0070ba;
+    color: white;
+    text-decoration: none;
+    padding: 12px;
+    border-radius: 4px;
+    margin-top: 10px;
+    font-weight: bold;
+}

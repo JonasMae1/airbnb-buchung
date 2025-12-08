@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meine Buchungs-App</title>
+    <!-- Verlinkung zum CSS Design -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Stayfinder</h1>
+    </header>
+
+    <div class="container">
+        
+        <!-- SEITE 1: AUSWAHL -->
+        <div id="view-list">
+            <h2>Bitte wählen Sie eine Wohnung:</h2>
+            <div class="apartment-grid" id="grid">
+                <!-- Die Wohnungen werden hier automatisch per script.js eingefügt -->
+            </div>
+            <div style="margin-top: 20px; text-align: center;">
+                <a href="/admin.html">Zum Admin-Login</a>
+            </div>
+        </div>
+
+        <!-- SEITE 2: BUCHUNG -->
+        <div id="view-booking" class="hidden">
+            <div class="booking-view">
+                
+                <!-- Linke Seite: Infos -->
+                <div class="left-col">
+                    <button class="back-btn" onclick="showList()">« Zurück zur Auswahl</button>
+                    <img id="detail-img" src="" style="width:100%; border-radius: 5px; margin-bottom: 10px;">
+                    <h2 id="detail-title">Titel</h2>
+                    <p id="detail-desc">Beschreibung...</p>
+                    <p><strong>Max. Gäste:</strong> <span id="detail-max"></span> Personen</p>
+                    <p><strong>Preis:</strong> <span id="detail-price"></span> € / Nacht</p>
+                </div>
+
+                <!-- Rechte Seite: Formular -->
+                <div class="right-col">
+                    <h3>Buchung abschließen</h3>
+                    <form id="bookingForm">
+                        <label>Zeitraum:</label>
+                        <div style="display: flex; gap: 10px;">
+                            <input type="date" id="checkin" required>
+                            <input type="date" id="checkout" required>
+                        </div>
+
+                        <label>Gäste (<span id="total-guests">1</span>):</label>
+                        <div class="counter-box">
+                            <span>Erwachsene</span>
+                            <div>
+                                <button type="button" class="counter-btn" onclick="updateCount('adults', -1)">-</button>
+                                <span id="count-adults" style="margin: 0 10px;">1</span>
+                                <button type="button" class="counter-btn" onclick="updateCount('adults', 1)">+</button>
+                            </div>
+                        </div>
+                        <div class="counter-box">
+                            <span>Kinder</span>
+                            <div>
+                                <button type="button" class="counter-btn" onclick="updateCount('children', -1)">-</button>
+                                <span id="count-children" style="margin: 0 10px;">0</span>
+                                <button type="button" class="counter-btn" onclick="updateCount('children', 1)">+</button>
+                            </div>
+                        </div>
+                        <p id="limit-msg" style="color: red; font-size: 0.8em; display: none;">Maximale Personenanzahl erreicht!</p>
+
+                        <!-- Preisrechner -->
+                        <div id="calculator" style="display: none;" class="calc-box">
+                            <p><span id="calc-nights">0</span> Nächte x <span id="calc-single">0</span> €</p>
+                            <p class="total-price">Gesamt: <span id="calc-total">0</span> €</p>
+                        </div>
+
+                        <label>Ihr Name:</label>
+                        <input type="text" id="bookerName" placeholder="Vorname Nachname" required>
+
+                        <label>Zahlungsmethode:</label>
+                        <select id="paymentMethod">
+                            <option value="paypal">PayPal</option>
+                            <option value="credit">Kreditkarte</option>
+                            <option value="klarna">Klarna</option>
+                        </select>
+
+                        <button type="submit" id="submitBtn" class="primary-btn">Jetzt reservieren</button>
+                        
+                        <!-- Link der erst nach Speichern erscheint -->
+                        <a id="payLink" href="#" target="_blank" class="pay-btn hidden">Bezahlung durchführen</a>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Verlinkung zur Logik -->
+    <script src="script.js"></script>
+</body>
+</html>
