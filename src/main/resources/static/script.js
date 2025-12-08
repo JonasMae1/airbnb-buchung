@@ -1,10 +1,10 @@
 // Meine Wohnungen als Liste
 const wohnungen = [
-    { id: 1, name: "City Apartment", price: 75, max: 2, img: "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=600", desc: "Modernes Apartment im Herzen der Stadt." },
-    { id: 2, name: "Haus am See", price: 140, max: 6, img: "https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=600", desc: "Entspannter Rückzugsort direkt am See." },
-    { id: 3, name: "Berghütte", price: 90, max: 4, img: "https://images.unsplash.com/photo-1510798831971-661eb04b3739?w=600", desc: "Gemütliche Hütte mit Alpenblick." },
-    { id: 4, name: "Luxus Villa", price: 350, max: 8, img: "https://images.unsplash.com/photo-1613977257377-23b737b6b0e5?w=600", desc: "Elegante Villa mit Pool & Sauna." },
-    { id: 5, name: "WG Zimmer", price: 35, max: 1, img: "https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?w=600", desc: "Preiswertes Zimmer für Studierende." }
+    { id: 1, name: "City Apartment", price: 75, max: 2, img: "bilder/City Appartment.png", desc: "Modernes Apartment im Herzen der Stadt." },
+    { id: 2, name: "Haus am See", price: 140, max: 6, img: "bilder/Haus am See.png", desc: "Entspannter Rückzugsort direkt am See." },
+    { id: 3, name: "Berghütte", price: 90, max: 4, img: "bilder/Berghütte.png", desc: "Gemütliche Hütte mit Alpenblick." },
+    { id: 4, name: "Luxus Villa", price: 350, max: 8, img: "bilder/Luxusvilla.png", desc: "Elegante Villa mit Pool & Sauna." },
+    { id: 5, name: "WG Zimmer", price: 35, max: 1, img: "bilder/WG Zimmer.png", desc: "Preiswertes Zimmer für Studierende." }
 ];
 
 // Hier merke ich mir, was gerade ausgewählt ist
