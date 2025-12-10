@@ -1,10 +1,10 @@
 // Meine Wohnungen als Liste
 const wohnungen = [
-    { id: 1, name: "City Apartment", price: 75, max: 2, img: "bilder/City Appartment.png", desc: "Modernes Apartment im Herzen der Stadt." },
-    { id: 2, name: "Haus am See", price: 140, max: 6, img: "bilder/Haus am See.png", desc: "Entspannter Rückzugsort direkt am See." },
-    { id: 3, name: "Berghütte", price: 90, max: 4, img: "bilder/Berghütte.png", desc: "Gemütliche Hütte mit Alpenblick." },
+    { id: 1, name: "City Apartment", price: 75, max: 2, img: "bilder/city.png", desc: "Modernes Apartment im Herzen der Stadt." },
+    { id: 2, name: "Haus am See", price: 140, max: 6, img: "bilder/hausamsee.png", desc: "Entspannter Rückzugsort direkt am See." },
+    { id: 3, name: "Berghütte", price: 90, max: 4, img: "bilder/Berghuette.png", desc: "Gemütliche Hütte mit Alpenblick." },
     { id: 4, name: "Luxus Villa", price: 350, max: 8, img: "bilder/Luxusvilla.png", desc: "Elegante Villa mit Pool & Sauna." },
-    { id: 5, name: "WG Zimmer", price: 35, max: 1, img: "bilder/WG Zimmer.png", desc: "Preiswertes Zimmer für Studierende." }
+    { id: 5, name: "WG Zimmer", price: 35, max: 1, img: "bilder/WG.png", desc: "Preiswertes Zimmer für Studierende." }
 ];
 
 // Hier merke ich mir, was gerade ausgewählt ist

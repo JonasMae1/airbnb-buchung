@@ -22,7 +22,6 @@ public class Booking {
     
     private double totalPrice; // Preis am Ende
 
-    // Leerer Konstruktor (braucht Spring manchmal)
     public Booking() {}
 
     // Getter und Setter Methoden

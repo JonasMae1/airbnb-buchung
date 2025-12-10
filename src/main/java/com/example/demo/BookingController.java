@@ -12,51 +12,58 @@ public class BookingController {
 
     @Autowired
     private BookingRepository repository;
+    
+    // einfaches passwort für admin
+    private static final String ADMIN_KEY = "123";
 
-    // Gibt alle Buchungen zurück (für die Admin Seite)
+    // admin: alle buchungen abrufen (hier ist der türsteher)
     @GetMapping
-    public List<Booking> getAllBookings() {
-        System.out.println("Jemand ruft die Liste aller Buchungen ab...");
-        return repository.findAll();
+    public ResponseEntity<?> getAllBookings(@RequestHeader(value = "X-Admin-Key", required = false) String key) {
+        System.out.println("Admin check mit key: " + key);
+        
+        // check ob passwort stimmt
+        if (!ADMIN_KEY.equals(key)) {
+            return ResponseEntity.status(403).body("Falsches Passwort");
+        }
+        
+        return ResponseEntity.ok(repository.findAll());
     }
 
-    // Hier kommt eine neue Buchung rein
+    // neue buchung anlegen
     @PostMapping
     public ResponseEntity<?> createBooking(@RequestBody Booking neu) {
-        System.out.println("Versuche neue Buchung zu speichern: " + neu.getName());
+        System.out.println("Neue Buchung: " + neu.getName());
 
-        // Erstmal alle holen zum Prüfen
         List<Booking> alleBuchungen = repository.findAll();
-
-        // Datum umwandeln zum Vergleichen
+        
+        // datum konvertieren für vergleich
         LocalDate startNeu = LocalDate.parse(neu.getCheckIn());
         LocalDate endeNeu = LocalDate.parse(neu.getCheckOut());
 
+        // prüfen ob termin frei ist
         for (Booking b : alleBuchungen) {
-            // Checken ob es die gleiche Wohnung ist
+            // nur gleiche wohnung checken
             if (b.getApartmentName() != null && b.getApartmentName().equals(neu.getApartmentName())) {
                 
                 LocalDate startAlt = LocalDate.parse(b.getCheckIn());
                 LocalDate endeAlt = LocalDate.parse(b.getCheckOut());
 
-                // Prüfung ob sich die Zeiten überschneiden
+                // überschneidungs logik
                 if (startNeu.isBefore(endeAlt) && endeNeu.isAfter(startAlt)) {
-                    System.out.println("Fehler: Termin ist schon belegt!");
-                    return ResponseEntity.status(409).body("Leider schon belegt.");
+                    return ResponseEntity.status(409).body("Termin schon weg");
                 }
             }
         }
 
-        // Wenn wir hier sind, ist alles frei
+        // alles ok -> speichern
         Booking gespeichert = repository.save(neu);
-        System.out.println("Erfolgreich gespeichert mit ID: " + gespeichert.getId());
         return ResponseEntity.ok(gespeichert);
     }
 
-    // Löschen einer Buchung über die ID
+    // buchung löschen 
     @DeleteMapping("/{id}")
     public void deleteBooking(@PathVariable String id) {
-        System.out.println("Lösche Buchung mit ID: " + id);
+        System.out.println("Lösche ID: " + id);
         repository.deleteById(id);
     }
 }
